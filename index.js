@@ -1,6 +1,6 @@
 // Funktion för att växla mellan ljust och mörkt läge på navbaren
 function toggleDarkMode() {
-    const header = document.querySelector('.header');   // din navbar
+    const header = document.querySelector('.header');   
     const button = event.target;                        // knappen som klickades
 
     if (header.classList.contains('dark-mode')) {
@@ -32,7 +32,7 @@ if (localStorage.getItem("darkMode") === "enabled") {
 
 // Detta är funtion för alaert trycker man på knappen får man detta medelande
 function showAlert() {   
-  alert("Välkommen till mitt skolprojekt!");
+  alert("Vi älskar JS Script!");
 }
 
 
@@ -121,3 +121,28 @@ function displayDate() {
      
 }
 
+
+// Gör så att muspekaren blir "pointer" på alla element med JS-event
+  document.addEventListener("DOMContentLoaded", function () {
+    const events = ["onclick", "ondblclick", "onmouseover", "onmouseout", 
+                    "onmousedown", "onmouseup", "onmousemove", "oncontextmenu"];
+
+    document.querySelectorAll("*").forEach(element => {
+      let hasJsEvent = false;
+
+      events.forEach(event => {
+        if (element[event] || element.getAttribute(event)) {
+          hasJsEvent = true;
+        }
+      });
+
+      // Kollar också efter vanliga event listeners exempel addEventListener
+      if (element._listeners || element.dataset.click || element.dataset.hover) {
+        hasJsEvent = true;
+      }
+
+      if (hasJsEvent) {
+        element.style.cursor = "pointer";
+      }
+    });
+  });
