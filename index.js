@@ -1,0 +1,123 @@
+// Funktion för att växla mellan ljust och mörkt läge på navbaren
+function toggleDarkMode() {
+    const header = document.querySelector('.header');   // din navbar
+    const button = event.target;                        // knappen som klickades
+
+    if (header.classList.contains('dark-mode')) {
+        // Tillbaka till ljust läge
+        header.classList.remove('dark-mode');
+        button.textContent = "Nattläge";
+    } else {
+        // Aktivera mörkt läge på navbaren
+        header.classList.add('dark-mode');
+        button.textContent = "Dagläge";
+    }
+}
+
+// Körs när sidan laddas – så att nattläge sparas mellan sidladdningar
+document.addEventListener("DOMContentLoaded", function() {
+    if (localStorage.getItem("darkMode") === "enabled") {
+        document.querySelector('.header').classList.add('dark-mode');
+        const button = document.querySelector('button[onclick="toggleDarkMode()"]');
+        if (button) button.textContent = "Dagläge";
+    }
+});
+// Ladda sparat läge när sidan öppnas
+if (localStorage.getItem("darkMode") === "enabled") {
+  document.body.style.backgroundColor = "#1e1e1e";
+  document.body.style.color = "#e0e0e0";
+  document.querySelector("button").textContent = "Dagläge";
+}
+
+
+// Detta är funtion för alaert trycker man på knappen får man detta medelande
+function showAlert() {   
+  alert("Välkommen till mitt skolprojekt!");
+}
+
+
+// Detta är funktion för kontaktformulär validering
+function kontakt()    {
+    const form = document.getElementById("kontaktform"); 
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault(); 
+
+        let felmedelande = [];
+
+        let namn = document.getElementById("namn").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let meddelande = document.getElementById("meddelande").value.trim();
+
+        if (namn === "") {
+            felmedelande.push("Du måste fylla i ditt namn");
+        }
+        if (email === "") {
+            felmedelande.push("Du måste fylla i din e-postadress");
+        }
+        if (meddelande === "") {
+            felmedelande.push("Du måste skriva ett meddelande");
+        }
+
+        if (felmedelande.length > 0) {
+            alert("Fel i formuläret:\n\n" + felmedelande.join("\n"));
+        } else {
+            alert("Tack! Formuläret är korrekt ifyllt.");
+           
+        }
+    });
+};
+
+// Funktion för att byta bakgrundsbild
+function backgroundpic() {
+  document.body.style.backgroundImage = "url('https://img.wallpapic.se/i279-313-37/thumb/himmel-natur-horisont-tropikerna-bakgrundsbild.jpg')";  // Lägg i en URL Länk här för backgrundsbild
+  document.body.style.backgroundSize = "cover";
+  document.body.style.backgroundAttachment = "fixed";
+}
+// Funktion för att återställa bakgrundsbild
+function resetbackground() {
+  document.body.style.backgroundImage = "url('bild2.jpg')";
+}
+
+// Funktion för ålderskontroll
+function checkAge() {
+  
+  let ageInput = prompt("Hur gammal är du?", ""); 
+  
+ 
+  if (ageInput === null) {
+    alert("Du måste ange din ålder för att fortsätta.");
+    return false;
+  }
+
+  
+  let age = parseInt(ageInput, 10);
+
+  if (isNaN(age) || age < 0) {
+    alert("Vänligen ange en giltig ålder.");
+    return false;
+  }
+
+  
+  if (age >= 18) {
+    alert("Välkommen! Du är myndig.");
+    return true;
+  } 
+
+  else {
+    let continueAnyway = confirm("Du är under 18 år. Vill du fortsätta ändå?");
+    if (continueAnyway) {
+      alert("Okej, du får fortsätta (på egen risk).");
+      return true;
+    } else {
+      alert("Du valde att inte fortsätta. Hej då!");
+      return false;
+    }
+  }
+}  
+// Funktion för att visa aktuell datum och tid
+function displayDate() {
+    document.getElementById("dateDisplay").innerHTML = Date();
+     
+}
+

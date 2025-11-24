@@ -1,0 +1,54 @@
+.header {
+    background-color: #0066ff;
+    padding: 10px 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.header.dark-mode {
+    background-color: rgba(0, 0, 0, 0.94) !important;   /* REN SVART med lite genomskinlighet */
+    color: #ffffff !important;                       /* vit text */
+}
+
+.top-menu {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.top-menu a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.button-bar {
+    display: flex;
+    justify-content: center;    /* centrerar knapparna horisontellt */
+    flex-wrap: wrap;            /* så de går ner på flera rader vid liten skärm */
+    gap: 12px;                  /* fint avstånd mellan knapparna */
+    padding: 10px 0;
+}
+
+button {
+    padding: 8px 16px;
+    font-size: 14px;
+    border: 2px solid white;
+    border-radius: 8px;
+    background-color: #0004ff;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;        /* så lång text inte bryts konstigt */
+}
+
+button:hover {
+    background-color: #0000cc;
+    transform: translateY(-2px);
+}
+
+body {
+            background: url('bild2.jpg') center/cover no-repeat fixed;
+            margin: 0;
+            min-height: 100vh;
+        }
