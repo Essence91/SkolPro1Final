@@ -52,3 +52,65 @@ body {
             margin: 0;
             min-height: 100vh;
         }
+
+/* Mobiler – upp till 768px */
+@media (max-width: 768px) {
+    .header { padding: 10px 15px; }
+
+    .top-menu a {
+        margin: 0 10px;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+
+    .button-bar { gap: 8px; }
+}
+
+/* Väldigt små skärmar – under 480px */
+@media (max-width: 480px) {
+    .top-menu a {
+        display: block;
+        margin: 8px 0;
+        font-size: 17px;
+    }
+
+    .button-bar {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    button {
+        width: 80%;
+        max-width: 280px;
+    }
+
+    body {
+        background-position: top center;
+    }
+}
+
+/* För Desktop samt skärmar up till (min-width: 769px) */
+
+@media (min-width: 769px) {
+    .header {
+        padding: 20px 40px;        /* exempel: mer luft på desktop */
+    }
+
+    .top-menu a {
+        margin: 0 20px;            /* mer mellanrum */
+        font-size: 18px;           /* lite större text */
+    }
+
+    button {
+        padding: 14px 24px;        /* större klickyta */
+        font-size: 16px;
+    }
+
+    .button-bar {
+        gap: 16px;                 /* mer mellan knappar */
+    } 
+ }

@@ -1,7 +1,7 @@
 // Funktion för att växla mellan ljust och mörkt läge på navbaren
 function toggleDarkMode() {
     const header = document.querySelector('.header');   
-    const button = event.target;                        // knappen som klickades
+    const button = event.target;                        // knappen som klickades räknas som event > target
 
     if (header.classList.contains('dark-mode')) {
         // Tillbaka till ljust läge
@@ -16,8 +16,8 @@ function toggleDarkMode() {
 
 // Körs när sidan laddas – så att nattläge sparas mellan sidladdningar
 document.addEventListener("DOMContentLoaded", function() {
-    if (localStorage.getItem("darkMode") === "enabled") {
-        document.querySelector('.header').classList.add('dark-mode');
+    if (localStorage.getItem("darkMode") === "enabled") {  // darkMode är en ID som ör kopplad till css för mörkt läge
+        document.querySelector('.header').classList.add('dark-mode'); // Kopplas till .header 
         const button = document.querySelector('button[onclick="toggleDarkMode()"]');
         if (button) button.textContent = "Dagläge";
     }
@@ -30,7 +30,7 @@ if (localStorage.getItem("darkMode") === "enabled") {
 }
 
 
-// Detta är funtion för alaert trycker man på knappen får man detta medelande
+// Detta är function för alert trycker man på knappen får man detta medelande
 function showAlert() {   
   alert("Vi älskar JS Script!");
 }
@@ -79,12 +79,13 @@ function resetbackground() {
   document.body.style.backgroundImage = "url('bild2.jpg')";
 }
 
+
 // Funktion för ålderskontroll
+
 function checkAge() {
   
   let ageInput = prompt("Hur gammal är du?", ""); 
-  
- 
+
   if (ageInput === null) {
     alert("Du måste ange din ålder för att fortsätta.");
     return false;
@@ -122,8 +123,8 @@ function displayDate() {
 }
 
 
-// Gör så att muspekaren blir "pointer" på alla element med JS-event
-  document.addEventListener("DOMContentLoaded", function () {
+// Gör så att muspekaren blir "pointer" på alla element med JS event
+  document.addEventListener("DOMContentLoaded", function () {  // events betyder när man håller över nåt klickbart/klickar på nåt är ett event så alla typer som mouseover etc gör så det blir samma pointer över allt på sidan.
     const events = ["onclick", "ondblclick", "onmouseover", "onmouseout", 
                     "onmousedown", "onmouseup", "onmousemove", "oncontextmenu"];
 
